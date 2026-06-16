@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EarthPrint turns your daily choices into environmental data. Track your carbon footprint, food waste, and water use with precision." />
+  <title>EarthPrint — Sustainability Intelligence</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700;1,900&family=DM+Sans:wght@300;400&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & Lenis CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Page Load Overlay -->
+  <div class="page-overlay" id="pageOverlay">
+    <span class="overlay-logo">Earth<em>Print</em></span>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor">
+    <span class="cursor-text" id="cursorText"></span>
+  </div>
+
+  <!-- ============================================================
+       S01 — NAVIGATION
+  ============================================================ -->
+  <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+    <div class="nav__left">
+      <a href="#" class="nav__brand" aria-label="EarthPrint home">Earth<em>Print</em></a>
+    </div>
+    <div class="nav__center">
+      <a href="#problem" class="nav__link">Impact</a>
+      <a href="#how-it-works" class="nav__link">How It Works</a>
+      <a href="#features" class="nav__link">Features</a>
+      <a href="#stories" class="nav__link">Stories</a>
+      <a href="#pricing" class="nav__link">Pricing</a>
+    </div>
+    <div class="nav__right">
+      <a href="#pricing" class="nav__cta" aria-label="Begin tracking">Begin Tracking <span class="nav__arrow">→</span></a>
+    </div>
+    <button class="nav__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Close menu">✕</button>
+    <nav class="mobile-menu__nav">
+      <a href="#problem" class="mobile-menu__link" data-close-menu>Impact</a>
+      <a href="#how-it-works" class="mobile-menu__link" data-close-menu>How It Works</a>
+      <a href="#features" class="mobile-menu__link" data-close-menu>Features</a>
+      <a href="#stories" class="mobile-menu__link" data-close-menu>Stories</a>
+      <a href="#pricing" class="mobile-menu__link" data-close-menu>Pricing</a>
+      <a href="#pricing" class="mobile-menu__link mobile-menu__cta" data-close-menu>Begin Tracking →</a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       S02 — HERO
+  ============================================================ -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <div class="hero__bg-wrap">
+      <div class="hero__bg" id="heroBg" role="img" aria-label="Aerial forest canopy photography"></div>
+      <div class="hero__overlay"></div>
+    </div>
+
+    <div class="hero__content">
+      <!-- Left -->
+      <div class="hero__left">
+        <p class="eyebrow hero__eyebrow" id="heroEyebrow">— Sustainability Intelligence</p>
+        <h1 class="hero__headline" id="heroHeadline">
+          <span class="headline-line" data-split>You Can't Fix</span>
+          <span class="headline-line" data-split>What You Don't</span>
+          <span class="headline-line headline-line--italic" data-split>Measure.</span>
+        </h1>
+        <p class="hero__body" id="heroBody">
+          EarthPrint turns your daily choices into data.<br>
+          Carbon. Water. Food waste.<br>
+          Tracked with the precision your planet deserves.
+        </p>
+        <a href="#pricing" class="cta-link hero__cta" id="heroCta">
+          Start tracking — free <span class="cta-arrow">→</span>
+        </a>
+        <p class="cta-sub" id="heroSub">No credit card required</p>
+      </div>
+
+      <!-- Right — Stat Cluster -->
+      <div class="hero__stats" id="heroStats">
+        <div class="stat-item">
+          <div class="stat-item__number" data-count="4.7" data-suffix="t">0</div>
+          <div class="stat-item__bar">
+            <div class="stat-item__fill" style="width: 72%;"></div>
+          </div>
+          <p class="stat-item__label">CO₂ saved avg. per user / year</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-item__number" data-count="31" data-suffix="%">0</div>
+          <div class="stat-item__bar">
+            <div class="stat-item__fill" style="width: 31%;"></div>
+          </div>
+          <p class="stat-item__label">Reduction in food waste within 60 days</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-item__number" data-count="18000" data-suffix=" L">0</div>
+          <div class="stat-item__bar">
+            <div class="stat-item__fill" style="width: 60%;"></div>
+          </div>
+          <p class="stat-item__label">Water conserved monthly per user</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero__scroll-indicator">
+      <span class="scroll-text">Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S03 — MANIFESTO PULL QUOTE
+  ============================================================ -->
+  <section class="manifesto" id="manifesto" aria-label="Manifesto">
+    <div class="manifesto__inner">
+      <h2 class="manifesto__headline">
+        <span class="manifesto-line" data-split>Most people want to</span>
+        <span class="manifesto-line manifesto-line--italic" data-split>live sustainably.</span>
+        <span class="manifesto-line" data-split>Nobody's keeping score.</span>
+      </h2>
+      <div class="manifesto__body-wrap reveal-block">
+        <p class="manifesto__body">
+          You recycle. You bring the bag. You skip the straw.&nbsp;<br>
+          And somehow the needle doesn't move.<br>
+          That's not a character problem. It's a data problem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S04 — PROBLEM DATA POINTS
+  ============================================================ -->
+  <section class="problem" id="problem" aria-label="The Problem">
+    <div class="problem__inner">
+
+      <!-- Sticky left -->
+      <div class="problem__left">
+        <p class="eyebrow reveal-block">— The Problem</p>
+        <h2 class="problem__headline">
+          <span class="problem-line" data-split>Good intentions</span>
+          <span class="problem-line" data-split>don't move</span>
+          <span class="problem-line problem-line--italic" data-split>the needle.</span>
+        </h2>
+        <p class="problem__body reveal-block">
+          73% of people who want to live&nbsp;<br>
+          sustainably don't know their own&nbsp;<br>
+          carbon footprint.<br><br>
+          Without measurement, there is no&nbsp;<br>
+          accountability. Without accountability,&nbsp;<br>
+          there is no change.
+        </p>
+      </div>
+
+      <!-- Scrollable right cards -->
+      <div class="problem__right">
+        <div class="data-card reveal-block">
+          <div class="data-card__number">73<span class="data-card__unit">%</span></div>
+          <div class="data-card__rule"></div>
+          <p class="data-card__desc">of eco-conscious people don't know their own carbon footprint</p>
+        </div>
+        <div class="data-card reveal-block">
+          <div class="data-card__number">1 <span class="data-card__unit">in 3</span></div>
+          <div class="data-card__rule"></div>
+          <p class="data-card__desc">meals produced globally is wasted — most of it at home</p>
+        </div>
+        <div class="data-card reveal-block">
+          <div class="data-card__number">140<span class="data-card__unit"> L</span></div>
+          <div class="data-card__rule"></div>
+          <p class="data-card__desc">wasted per household every single day — invisibly</p>
+        </div>
+        <div class="data-card reveal-block">
+          <div class="data-card__number">92<span class="data-card__unit"> days</span></div>
+          <div class="data-card__rule"></div>
+          <p class="data-card__desc">for a data-tracked eco-habit to become permanent</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S05 — HOW IT WORKS
+  ============================================================ -->
+  <section class="how-it-works" id="how-it-works" aria-label="How It Works">
+    <div class="how-it-works__header">
+      <p class="eyebrow reveal-block">— The Method</p>
+      <h2 class="how-it-works__headline">
+        <span class="hiw-line" data-split>Three steps.</span>
+        <span class="hiw-line hiw-line--accent hiw-line--italic" data-split>Real impact.</span>
+      </h2>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-band" id="step1">
+      <div class="step-band__watermark">01</div>
+      <div class="step-band__content">
+        <div class="step-band__left reveal-block">
+          <p class="step-band__label">01</p>
+          <h3 class="step-band__headline">Log Your Day</h3>
+        </div>
+        <div class="step-band__right reveal-block">
+          <p class="step-band__desc">Check in once daily — under 90 seconds.<br>
+          What you ate. How you traveled. What you wasted.<br>
+          Converted into precise environmental metrics.<br>
+          No guesswork. No jargon.</p>
+          <span class="step-badge">Quick Log · Smart Prompts</span>
+        </div>
+      </div>
+      <div class="step-divider"></div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-band step-band--alt" id="step2">
+      <div class="step-band__watermark">02</div>
+      <div class="step-band__content">
+        <div class="step-band__left reveal-block">
+          <p class="step-band__label">02</p>
+          <h3 class="step-band__headline">See Your Footprint, Live</h3>
+        </div>
+        <div class="step-band__right reveal-block">
+          <p class="step-band__desc">Your dashboard updates in real time.<br>
+          Carbon, water, and food waste, side by side.<br>
+          Compare against your baseline. Watch trends emerge.</p>
+          <span class="step-badge">Live Dashboard · Trend Analysis</span>
+        </div>
+      </div>
+      <div class="step-divider"></div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-band" id="step3">
+      <div class="step-band__watermark">03</div>
+      <div class="step-band__content">
+        <div class="step-band__left reveal-block">
+          <p class="step-band__label">03</p>
+          <h3 class="step-band__headline">Build Better Habits</h3>
+        </div>
+        <div class="step-band__right reveal-block">
+          <p class="step-band__desc">Personalized micro-challenges.<br>
+          Weekly nudges calibrated to your lifestyle.<br>
+          Streak rewards that actually mean something.</p>
+          <span class="step-badge">Habit Engine · Progress Rewards</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S06 — FEATURES
+  ============================================================ -->
+  <section class="features" id="features" aria-label="Features">
+    <div class="features__header">
+      <h2 class="features__headline">
+        <span class="feat-line" data-split>Built for humans.</span>
+        <span class="feat-line feat-line--italic" data-split>Not environmentalists.</span>
+      </h2>
+      <p class="features__sub reveal-block">
+        Every feature is built around<br>
+        one question: what actually<br>
+        changes behavior?
+      </p>
+    </div>
+
+    <!-- Hero Feature Panel -->
+    <div class="feat-hero reveal-block" id="featHero">
+      <div class="feat-hero__bg" role="img" aria-label="Hands in soil — Adaptive Habit Engine"></div>
+      <div class="feat-hero__overlay"></div>
+      <div class="feat-hero__content">
+        <div class="feat-hero__left">
+          <p class="feat-hero__label eyebrow">— Adaptive Habit Engine</p>
+          <h3 class="feat-hero__headline">Your Eco Plan.<br><em>Personalized to you.</em></h3>
+          <p class="feat-hero__desc">The Habit Engine learns your lifestyle and builds a custom action plan — with challenges that scale as your impact grows.</p>
+          <span class="step-badge feat-hero__badge">AI-Personalized</span>
+        </div>
+        <div class="feat-hero__right">
+          <div class="habit-ui">
+            <div class="habit-row">
+              <span class="habit-icon" aria-hidden="true">🚇</span>
+              <div class="habit-info">
+                <span class="habit-name">Public Transit</span>
+                <div class="habit-bar"><div class="habit-fill" style="width:82%"></div></div>
+              </div>
+              <span class="habit-saving">−1.2t CO₂</span>
+            </div>
+            <div class="habit-row">
+              <span class="habit-icon" aria-hidden="true">🌱</span>
+              <div class="habit-info">
+                <span class="habit-name">Plant-Based Meals</span>
+                <div class="habit-bar"><div class="habit-fill" style="width:68%"></div></div>
+              </div>
+              <span class="habit-saving">−0.8t CO₂</span>
+            </div>
+            <div class="habit-row">
+              <span class="habit-icon" aria-hidden="true">🚿</span>
+              <div class="habit-info">
+                <span class="habit-name">Shorter Showers</span>
+                <div class="habit-bar"><div class="habit-fill" style="width:54%"></div></div>
+              </div>
+              <span class="habit-saving">−480 L</span>
+            </div>
+            <div class="habit-row">
+              <span class="habit-icon" aria-hidden="true">♻️</span>
+              <div class="habit-info">
+                <span class="habit-name">Zero Food Waste Streak</span>
+                <div class="habit-bar"><div class="habit-fill" style="width:91%"></div></div>
+              </div>
+              <span class="habit-saving">21 days 🔥</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="feat-grid">
+
+      <div class="feat-card reveal-block" id="fc1">
+        <div class="feat-card__bg feat-card__bg--carbon" role="img" aria-label="City at night from satellite — Carbon Tracking"></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__content">
+          <p class="eyebrow feat-card__label">— Carbon Tracker</p>
+          <h3 class="feat-card__headline">Your Carbon,<br>Mapped.</h3>
+          <p class="feat-card__desc">Daily precision across travel, food, and energy.</p>
+          <span class="step-badge">Auto-Calculated</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal-block" id="fc2">
+        <div class="feat-card__bg feat-card__bg--food" role="img" aria-label="Overhead market view — Food Waste Log"></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__content">
+          <p class="eyebrow feat-card__label">— Food Waste Log</p>
+          <h3 class="feat-card__headline">See What<br>You're Wasting.</h3>
+          <p class="feat-card__desc">Itemized food data that makes invisible waste visible.</p>
+          <span class="step-badge">Weekly Reports</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal-block" id="fc3">
+        <div class="feat-card__bg feat-card__bg--water" role="img" aria-label="Water droplet macro — Water Tracker"></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__content">
+          <p class="eyebrow feat-card__label">— Water Tracker</p>
+          <h3 class="feat-card__headline">Every Litre<br>Counts.</h3>
+          <p class="feat-card__desc">Household water usage tracked and compared to your city average.</p>
+          <span class="step-badge">Benchmark Mode</span>
+        </div>
+      </div>
+
+      <div class="feat-card reveal-block" id="fc4">
+        <div class="feat-card__bg feat-card__bg--team" role="img" aria-label="Aerial park view — Team Mode"></div>
+        <div class="feat-card__overlay"></div>
+        <div class="feat-card__content">
+          <p class="eyebrow feat-card__label">— Team Mode</p>
+          <h3 class="feat-card__headline">Better Together.<br>Always.</h3>
+          <p class="feat-card__desc">Share dashboards, run challenges, track collective impact.</p>
+          <span class="step-badge">Up to 10 Members</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S07 — SOCIAL PROOF / STORIES
+  ============================================================ -->
+  <section class="stories" id="stories" aria-label="User Stories">
+    <div class="stories__inner">
+      <div class="stories__carousel">
+        <div class="stories__counter" id="storiesCounter" aria-live="polite">01 / 03</div>
+
+        <div class="stories__track" id="storiesTrack">
+
+          <!-- Quote 1 -->
+          <div class="testimonial is-active" data-index="0">
+            <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+            <blockquote class="testimonial__text">
+              "Seeing the number killed the denial.<br>
+              Within two months, I'd cut my food waste by 60%."
+            </blockquote>
+            <div class="testimonial__meta">
+              <span class="testimonial__author">— Shreya R.</span>
+              <span class="testimonial__location">Mumbai</span>
+              <span class="testimonial__result">−2.1T CO₂ This Year</span>
+            </div>
+          </div>
+
+          <!-- Quote 2 -->
+          <div class="testimonial" data-index="1">
+            <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+            <blockquote class="testimonial__text">
+              "EarthPrint isn't about guilt.<br>
+              The data got me hooked."
+            </blockquote>
+            <div class="testimonial__meta">
+              <span class="testimonial__author">— Tom K.</span>
+              <span class="testimonial__location">London</span>
+              <span class="testimonial__result">38-Day Streak</span>
+            </div>
+          </div>
+
+          <!-- Quote 3 -->
+          <div class="testimonial" data-index="2">
+            <div class="testimonial__quote-mark" aria-hidden="true">"</div>
+            <blockquote class="testimonial__text">
+              "12 people. 3 months.<br>
+              8 tonnes of CO₂ avoided together."
+            </blockquote>
+            <div class="testimonial__meta">
+              <span class="testimonial__author">— Alicia P.</span>
+              <span class="testimonial__location">Toronto</span>
+              <span class="testimonial__result">Team of 12</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="stories__nav">
+          <button class="stories__btn stories__btn--prev" id="storyPrev" aria-label="Previous testimonial">←</button>
+          <button class="stories__btn stories__btn--next" id="storyNext" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+
+      <!-- Impact Bar -->
+      <div class="impact-bar">
+        <div class="impact-item reveal-block">
+          <div class="impact-item__number" data-count="84" data-suffix="k+">0</div>
+          <p class="impact-item__label">Active<br>Users</p>
+        </div>
+        <div class="impact-item reveal-block">
+          <div class="impact-item__number" data-count="312" data-suffix="kt">0</div>
+          <p class="impact-item__label">CO₂<br>Avoided</p>
+        </div>
+        <div class="impact-item reveal-block">
+          <div class="impact-item__number" data-count="2.4" data-suffix="M kg">0</div>
+          <p class="impact-item__label">Food<br>Reduced</p>
+        </div>
+        <div class="impact-item reveal-block">
+          <div class="impact-item__number" data-count="4.7" data-suffix="★">0</div>
+          <p class="impact-item__label">App Store<br>Rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S08 — PRICING
+  ============================================================ -->
+  <section class="pricing" id="pricing" aria-label="Pricing">
+    <div class="pricing__header">
+      <h2 class="pricing__headline">
+        <span class="price-line" data-split>Invest in habits</span>
+        <span class="price-line price-line--italic" data-split>that compound.</span>
+      </h2>
+    </div>
+
+    <div class="pricing__table">
+
+      <!-- SEED -->
+      <div class="pricing__plan reveal-block">
+        <p class="pricing__plan-name">Seed</p>
+        <div class="pricing__price-wrap">
+          <span class="pricing__price">$0</span>
+          <span class="pricing__period">/ month</span>
+        </div>
+        <p class="pricing__plan-desc">For starters</p>
+        <div class="pricing__rule"></div>
+        <ul class="pricing__features" aria-label="Seed plan features">
+          <li>Carbon tracker</li>
+          <li>Food waste log</li>
+          <li>7-day streaks</li>
+          <li>Monthly report</li>
+        </ul>
+        <a href="#" class="pricing__cta cta-link">Start Free <span class="cta-arrow">→</span></a>
+      </div>
+
+      <div class="pricing__divider"></div>
+
+      <!-- GROVE (featured) -->
+      <div class="pricing__plan pricing__plan--featured reveal-block">
+        <p class="pricing__plan-name">Grove</p>
+        <div class="pricing__price-wrap">
+          <span class="pricing__price">$9</span>
+          <span class="pricing__period">/ month</span>
+        </div>
+        <p class="pricing__plan-desc">For the serious</p>
+        <div class="pricing__rule"></div>
+        <ul class="pricing__features" aria-label="Grove plan features">
+          <li>Everything in Seed</li>
+          <li>Full 3-tracker dashboard</li>
+          <li>Adaptive Habit Engine</li>
+          <li>Unlimited streaks</li>
+          <li>Rewards program</li>
+          <li>Coach nudges</li>
+          <li>Data export</li>
+        </ul>
+        <a href="#" class="pricing__cta cta-link">Start 14-day trial <span class="cta-arrow">→</span></a>
+      </div>
+
+      <div class="pricing__divider"></div>
+
+      <!-- FOREST -->
+      <div class="pricing__plan reveal-block">
+        <p class="pricing__plan-name">Forest</p>
+        <div class="pricing__price-wrap">
+          <span class="pricing__price">$24</span>
+          <span class="pricing__period">/ month</span>
+        </div>
+        <p class="pricing__plan-desc">For teams</p>
+        <div class="pricing__rule"></div>
+        <ul class="pricing__features" aria-label="Forest plan features">
+          <li>Everything in Grove</li>
+          <li>Up to 10 members</li>
+          <li>Group challenges</li>
+          <li>Shared dashboard</li>
+          <li>Team PDF reports</li>
+          <li>Priority support</li>
+          <li>Custom targets</li>
+        </ul>
+        <a href="#" class="pricing__cta cta-link">Start Free Trial <span class="cta-arrow">→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S09 — FAQ
+  ============================================================ -->
+  <section class="faq" id="faq" aria-label="Frequently Asked Questions">
+    <div class="faq__inner">
+
+      <div class="faq__left">
+        <h2 class="faq__headline">
+          <span class="faq-line" data-split>Honest answers</span>
+          <span class="faq-line faq-line--italic" data-split>to real questions.</span>
+        </h2>
+      </div>
+
+      <div class="faq__right">
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>How accurate is the carbon calculation?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>Our calculations are based on peer-reviewed environmental science databases and updated quarterly. Carbon factors are localized to your country and energy grid. We're transparent about margin-of-error ranges — typical accuracy is within ±8% for food and travel, ±12% for energy.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>How long does daily logging take?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>Under 90 seconds for most users. Smart prompts learn your routines and pre-fill likely choices. After 2 weeks, logging your day takes about as long as reading one notification.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>Will this make me feel guilty constantly?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>No. EarthPrint is designed for clarity, not shame. The tone is always curious and data-positive. You're not judged for a bad day — you're shown the trend over time, which is where real change lives. Most users describe the app as motivating rather than guilt-inducing.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>What data do you collect and how is it used?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>We collect only what you explicitly log — no background tracking, no location data without permission, no selling to third parties. Your data is encrypted at rest and in transit. You can export or delete your data at any time. We are GDPR and CCPA compliant.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>Can I use EarthPrint for my business?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>Yes — our Forest plan supports teams of up to 10. For larger organizations, enterprise plans with custom targets, SSO, and sustainability compliance reporting are available. Reach out at enterprise@earthprint.co.</p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-item__q" aria-expanded="false">
+            <span>Does one person's choices actually make a difference?</span>
+            <span class="faq-item__icon" aria-hidden="true"><span class="faq-icon-h"></span><span class="faq-icon-v"></span></span>
+          </button>
+          <div class="faq-item__a">
+            <p>The research says yes — decisively. Individual consumption accounts for over 60% of global greenhouse gas emissions. But more than the direct impact, tracking your choices builds the political and market behaviors that drive systemic change. Awareness scales. One person becomes a household. A household becomes a neighborhood.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S10 — FINAL CTA
+  ============================================================ -->
+  <section class="final-cta" id="cta" aria-label="Call to action">
+    <div class="final-cta__bg-wrap">
+      <div class="final-cta__bg" id="ctaBg" role="img" aria-label="Untouched aerial forest photography"></div>
+      <div class="final-cta__overlay"></div>
+    </div>
+    <div class="final-cta__content">
+      <h2 class="final-cta__headline">
+        <span class="cta-line" data-split>Your impact starts</span>
+        <span class="cta-line" data-split>with a <em class="cta-accent">single</em> log.</span>
+      </h2>
+      <p class="final-cta__body reveal-block">
+        Join 84,000+ people who stopped guessing.<br>
+        Free to start. No credit card.<br>
+        Just honest data and the habits to act on it.
+      </p>
+      <a href="#" class="cta-link final-cta__cta reveal-block">
+        Start tracking — it's free <span class="cta-arrow">→</span>
+      </a>
+      <p class="final-cta__sub reveal-block">
+        No credit card required &nbsp;·&nbsp; Cancel anytime &nbsp;·&nbsp; Your data, always yours
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       S11 — FOOTER
+  ============================================================ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="footer__bg-wrap">
+      <div class="footer__bg" id="footerBg" role="img" aria-label="Wide cinematic landscape — forests and earth"></div>
+      <div class="footer__overlay"></div>
+    </div>
+    <div class="footer__content">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="footer__logo">Earth<em>Print</em></span>
+          <p class="footer__statement">
+            We believe awareness is the first act of sustainability.<br>
+            Closing the gap between what people value<br>
+            and how they live — one data point at a time.
+          </p>
+        </div>
+        <div class="footer__nav-cols">
+          <div class="footer__nav-col">
+            <p class="footer__nav-heading">Product</p>
+            <a href="#how-it-works" class="footer__nav-link">How It Works</a>
+            <a href="#features" class="footer__nav-link">Features</a>
+            <a href="#pricing" class="footer__nav-link">Pricing</a>
+            <a href="#stories" class="footer__nav-link">Stories</a>
+          </div>
+          <div class="footer__nav-col">
+            <p class="footer__nav-heading">Company</p>
+            <a href="#" class="footer__nav-link">About</a>
+            <a href="#" class="footer__nav-link">Careers</a>
+            <a href="#" class="footer__nav-link">Blog</a>
+            <a href="#" class="footer__nav-link">Contact</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__rule"></div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">©2025 EarthPrint Inc.</p>
+        <div class="footer__socials">
+          <a href="#" class="footer__social-btn" aria-label="EarthPrint on X (Twitter)">𝕏</a>
+          <a href="#" class="footer__social-btn" aria-label="EarthPrint on Instagram">◎</a>
+          <a href="#" class="footer__social-btn" aria-label="EarthPrint on LinkedIn">in</a>
+          <a href="#" class="footer__social-btn" aria-label="EarthPrint on YouTube">▶</a>
+        </div>
+        <p class="footer__green">🌱 Carbon-neutral infrastructure · 1% to reforestation</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
